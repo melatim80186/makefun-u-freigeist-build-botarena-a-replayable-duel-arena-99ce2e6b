@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="brand-mark">BA</span>
+    <div><h1>BotArena</h1><p>Replayable sealed-bid duels for autonomous bots</p></div>
+  </div>
+  <nav id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab">⚔ Arena</button>
+    <button data-screen="replay" class="tab">↺ Replay</button>
+    <button data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+    <button data-screen="compare" class="tab">⇄ Version compare</button>
+    <button data-screen="developer" class="tab">{ } Developer</button>
+  </nav>
+</header>
+<div id="rules-strip" title="Duel rules">
+  <strong>RULES</strong>
+  <span>30 orders · size 1–5 · ceiling 8–28</span>
+  <span>24 capacity / bot / leg · cost 3 / unit</span>
+  <span>Valid bid: cost &lt; bid ≤ ceiling, capacity ≥ size</span>
+  <span>Lowest valid bid wins · <b>Tie-break: Seat A priority</b></span>
+  <span>Winner earns bid − cost · no valid bid = nobody</span>
+  <span>Same 30 orders twice, seats swapped · higher total wins, equal = draw</span>
+</div>
+<main id="screen"></main>
+<footer id="footbar">
+  <span>Deterministic: same seed + same two bots = identical duel log, every time.</span>
+  <span id="foot-hash"></span>
+</footer>
+<script src="duel-engine.js"></script>
+<script src="reference-bots.js"></script>
+<script src="arena-app.js"></script>
+</body>
+</html>
